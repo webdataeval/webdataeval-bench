@@ -1,0 +1,160 @@
+{
+  "id": "scraperapi",
+  "name": "ScraperAPI",
+  "shortName": "ScraperAPI",
+  "tagline": "High-volume proxy & web scraping REST API with domain-tuned multipliers, Markdown output, and 2026 Growth tiers up to 21.5M credits.",
+  "category": "scraping-api",
+  "pricingModel": "credit-subscription",
+  "currency": "USD",
+  "verifiedAt": "2026-12-21",
+  "effectiveDate": "2026-05-01",
+  "pricingSourceUrl": "https://www.scraperapi.com/pricing/",
+  "secondarySourceUrls": [
+    "https://docs.scraperapi.com/getting-started/quick-start/credits-and-requests-costs.md",
+    "https://docs.scraperapi.com/resources/faq/plans-and-billing.md",
+    "https://docs.scraperapi.com/resources/release-notes/may-2026/more-credits-higher-limits-introducing-new-growth-plans-on-scraperapi.md",
+    "https://docs.scraperapi.com/ai-parser/pricing-and-limits.md"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 1000,
+    "trialCredits7Day": 5000,
+    "unit": "credits",
+    "resetsMonthly": true,
+    "creditCardRequired": false,
+    "notes": "Free plan includes 1,000 API credits/month (max 5 concurrent threads), plus 5,000 API credits during the first 7 days after signup (no credit card required)."
+  },
+  "billingPolicy": {
+    "rollover": "Monthly credits refresh each cycle and do not roll over. Annual plans grant the full annual credit allotment upfront.",
+    "failedRequests": "Only charged for successful requests (HTTP 200 and 404) or client-side cancellations before the 70-second timeout.",
+    "overage": "Default pauses at 0 credits. Hobby/Startup/Business offer optional auto-upgrade; Scaling, Professional, Advanced, and Enterprise support Pay-As-You-Go with configurable monthly spend caps.",
+    "annualDiscountNotes": "10% discount on annual billing across self-serve tiers; 7-day no-questions-asked refund policy."
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyPriceUsd": 0,
+      "annualMonthlyPriceUsd": 0,
+      "includedCredits": 1000,
+      "concurrentThreads": 5,
+      "paygEligible": false,
+      "ultraPremiumAllowed": false,
+      "selfServe": true
+    },
+    {
+      "id": "hobby",
+      "name": "Hobby",
+      "monthlyPriceUsd": 49,
+      "annualMonthlyPriceUsd": 44.1,
+      "includedCredits": 100000,
+      "concurrentThreads": 20,
+      "paygEligible": false,
+      "ultraPremiumAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "monthlyPriceUsd": 149,
+      "annualMonthlyPriceUsd": 134.1,
+      "includedCredits": 1000000,
+      "concurrentThreads": 50,
+      "paygEligible": false,
+      "ultraPremiumAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "monthlyPriceUsd": 299,
+      "annualMonthlyPriceUsd": 269.1,
+      "includedCredits": 3000000,
+      "concurrentThreads": 100,
+      "paygEligible": false,
+      "ultraPremiumAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "scaling",
+      "name": "Scaling",
+      "monthlyPriceUsd": 475,
+      "annualMonthlyPriceUsd": 427.5,
+      "includedCredits": 5000000,
+      "concurrentThreads": 200,
+      "paygEligible": true,
+      "ultraPremiumAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "monthlyPriceUsd": 975,
+      "annualMonthlyPriceUsd": 877.5,
+      "includedCredits": 10500000,
+      "concurrentThreads": 300,
+      "paygEligible": true,
+      "ultraPremiumAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced",
+      "monthlyPriceUsd": 1975,
+      "annualMonthlyPriceUsd": 1777.5,
+      "includedCredits": 21500000,
+      "concurrentThreads": 500,
+      "paygEligible": true,
+      "ultraPremiumAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "monthlyPriceUsd": null,
+      "annualMonthlyPriceUsd": null,
+      "includedCredits": null,
+      "concurrentThreads": null,
+      "paygEligible": true,
+      "ultraPremiumAllowed": true,
+      "selfServe": false
+    }
+  ],
+  "creditRules": {
+    "standardFlatCredits": 1,
+    "jsRenderingCredits": 10,
+    "premiumProxyNoJsCredits": 10,
+    "premiumProxyJsCredits": 25,
+    "ultraPremiumNoJsCredits": 30,
+    "ultraPremiumJsCredits": 75,
+    "botProtectedDomainBypassCredits": 10,
+    "ecommerceDomainCredits": 5,
+    "serpDomainCredits": 25,
+    "socialDomainCredits": 30,
+    "aiParserCreationCredits": 30000,
+    "notes": "Standard flat requests cost 1 credit. render=true costs 10 credits, premium=true costs 10, premium+render costs 25, ultra_premium costs 30 (paid plans only), and ultra_premium+render costs 75. output_format=markdown, autoparse=true, and country_code add 0 extra credits. Domain multipliers also apply (Amazon/Walmart 5, Google/Bing SERP 25, LinkedIn 30, Cloudflare/DataDome/Akamai bypass 10). AI Parser: first parser free, additional parsers or field edits cost 30,000 credits one-time."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": false,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "High-volume static HTML and e-commerce scraping (Startup $149/1M credits, Business $299/3M credits) with built-in Markdown output (+0 credits) and zero-surcharge DataPipeline scheduling.",
+    "Transparent per-URL credit estimation via /account/urlcost and the sa-credit-cost response header before running large batches.",
+    "Teams scaling past 5M–21.5M monthly credits who want self-serve Professional ($975) and Advanced ($1,975) tiers with PAYG spend caps."
+  ],
+  "whenNotToChoose": [
+    "Heavy JavaScript rendering on generic sites: render=true costs 10 credits/page (double ScrapingBee/ZenRows 5x and 10x Firecrawl's flat 1-credit JS).",
+    "100% ultra-protected Cloudflare/stealth JS scraping: ultra_premium+render burns 75 credits/page ($975+ at 100K pages vs $142.50 on Bright Data PAYG).",
+    "Native MCP coding-agent workflows: Firecrawl, Bright Data, Crawl4AI, and ZenRows ship turnkey hosted MCP servers."
+  ],
+  "affiliate": {
+    "slug": "scraperapi",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://www.scraperapi.com/pricing/"
+  }
+}

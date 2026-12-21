@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fixture 01: API Rate Limits & Tier Reference — WebDataEval Bench</title>
+</head>
+<body>
+  <header class="site-nav">
+    <nav>Home | Docs | Status | Sign In | Cookie Preferences</nav>
+  </header>
+  <main>
+    <h1>Extraction API Rate Limits &amp; Billing Reference</h1>
+    <p>This benchmark fixture tests whether a web-to-Markdown extractor strips navigation chrome while preserving nested tables, code samples, and exact numerical figures.</p>
+
+    <h2>Published Tier Quotas</h2>
+    <table>
+      <thead>
+        <tr><th>Tier</th><th>Monthly USD</th><th>Included Credits</th><th>Concurrency</th><th>Overage per 1K</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Starter</td><td>$29</td><td>50,000</td><td>5</td><td>$0.80</td></tr>
+        <tr><td>Growth</td><td>$149</td><td>300,000</td><td>25</td><td>$0.60</td></tr>
+        <tr><td>Scale</td><td>$499</td><td>1,250,000</td><td>100</td><td>$0.45</td></tr>
+      </tbody>
+    </table>
+
+    <h2>JSON Payload Example</h2>
+    <pre><code class="language-json">{
+  "endpoint": "/v2/extract",
+  "mode": "markdown",
+  "renderJs": false,
+  "timeoutMs": 15000
+}</code></pre>
+  </main>
+  <footer>
+    <p>Synthetic fixture owned by WebDataEval. Not a commercial service.</p>
+  </footer>
+</body>
+</html>

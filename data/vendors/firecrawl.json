@@ -1,0 +1,141 @@
+{
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "shortName": "Firecrawl",
+  "tagline": "Managed crawl, scrape, search, and LLM-ready Markdown API with MCP support.",
+  "category": "ai-web-data-api",
+  "pricingModel": "credit-subscription",
+  "currency": "USD",
+  "verifiedAt": "2026-12-19",
+  "effectiveDate": "2026-09-04",
+  "pricingSourceUrl": "https://www.firecrawl.dev/pricing",
+  "secondarySourceUrls": [
+    "https://docs.firecrawl.dev/billing.md",
+    "https://docs.firecrawl.dev/rate-limits.md"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 1000,
+    "unit": "credits",
+    "resetsMonthly": true,
+    "creditCardRequired": false,
+    "notes": "1,000 credits/month (2 concurrent browsers, 10 req/min on /scrape). No PAYG overage; returns HTTP 402 at zero balance."
+  },
+  "billingPolicy": {
+    "rollover": "No rollover on Free, Hobby, Standard, or Growth. Scale plan credits carry over for 1 month; Enterprise is custom.",
+    "failedRequests": "0 credits for failed scrapes or 401/403/429 blocks. 404/500 responses that return a document still cost 1 credit.",
+    "overage": "Paid self-serve plans support PAYG top-ups in $5 USD increments (tier-dependent credits per $5). Can set a monthly spend cap or disable PAYG.",
+    "annualDiscountNotes": "16.7% annual discount on Hobby, Standard, Growth; 20% on Scale."
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyPriceUsd": 0,
+      "annualMonthlyPriceUsd": 0,
+      "includedCredits": 1000,
+      "overageBlockUsd": null,
+      "overageBlockCredits": null,
+      "concurrentBrowsers": 2,
+      "rateLimitPerMin": 10,
+      "selfServe": true
+    },
+    {
+      "id": "hobby",
+      "name": "Hobby",
+      "monthlyPriceUsd": 19,
+      "annualMonthlyPriceUsd": 16,
+      "includedCredits": 5000,
+      "overageBlockUsd": 5,
+      "overageBlockCredits": 1000,
+      "concurrentBrowsers": 5,
+      "rateLimitPerMin": 100,
+      "selfServe": true
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "monthlyPriceUsd": 99,
+      "annualMonthlyPriceUsd": 83,
+      "includedCredits": 100000,
+      "overageBlockUsd": 5,
+      "overageBlockCredits": 2000,
+      "concurrentBrowsers": 25,
+      "rateLimitPerMin": 500,
+      "selfServe": true
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "monthlyPriceUsd": 399,
+      "annualMonthlyPriceUsd": 333,
+      "includedCredits": 500000,
+      "overageBlockUsd": 5,
+      "overageBlockCredits": 2500,
+      "concurrentBrowsers": 50,
+      "rateLimitPerMin": 5000,
+      "selfServe": true
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "monthlyPriceUsd": 749,
+      "annualMonthlyPriceUsd": 599,
+      "includedCredits": 1000000,
+      "overageBlockUsd": 5,
+      "overageBlockCredits": 5000,
+      "concurrentBrowsers": 100,
+      "rateLimitPerMin": 10000,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "monthlyPriceUsd": null,
+      "annualMonthlyPriceUsd": null,
+      "includedCredits": null,
+      "overageBlockUsd": null,
+      "overageBlockCredits": null,
+      "concurrentBrowsers": null,
+      "rateLimitPerMin": null,
+      "selfServe": false
+    }
+  ],
+  "creditRules": {
+    "baseScrapeCredits": 1,
+    "jsRenderingAddonCredits": 0,
+    "antiBotProxyAddonCredits": 0,
+    "jsonExtractionAddonCredits": 4,
+    "zdrAddonCredits": 1,
+    "piiRedactionAddonCredits": 4,
+    "pdfPerPageAddonCredits": 1,
+    "searchPer10ResultsCredits": 2,
+    "mapPerCallCredits": 1,
+    "interactCodePerMinCredits": 2,
+    "interactPromptPerMinCredits": 7,
+    "notes": "Base scrape/crawl is 1 credit/page including JS rendering and enhanced/auto proxy escalation (+0). Adding LLM JSON format adds +4 credits/page (5 credits total). Social provider-routed URLs (LinkedIn/Instagram/TikTok/X) use separate provider credit rates (5-40 credits)."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": "AGPL-3.0 (core self-hostable; hosted cloud adds proprietary features)"
+  },
+  "whenToChoose": [
+    "Turning docs, blogs, and JS-heavy sites into clean LLM-ready Markdown at 1 credit/page with zero proxy tuning.",
+    "You want predictable pricing when JS rendering or enhanced anti-bot escalation is needed (+0 credit surcharge).",
+    "Fast MCP setup in Claude Code, Codex, or Cursor with unified /scrape, /crawl, /map, and /search endpoints."
+  ],
+  "whenNotToChoose": [
+    "Heavy LLM JSON extraction at scale: +4 credits/page multiplies credit burn 5x (100k pages jumps from $99 Standard to $399 Growth).",
+    "High-volume static HTML scraping where ScrapingBee Hobby ($19/100k static) or Crawl4AI Cloud ($10/100k plain) costs far less.",
+    "You need marketplace scrapers for LinkedIn/Google Maps/Instagram where Apify Store or Bright Data Scraper APIs specialize."
+  ],
+  "affiliate": {
+    "slug": "firecrawl",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://www.firecrawl.dev/pricing"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "owner": "WebDataEval",
+  "fixtures": {
+    "static-docs": {
+      "path": "bench/fixtures/static-docs.html",
+      "requiredHeadings": [
+        "Extraction API Rate Limits & Billing Reference",
+        "Published Tier Quotas",
+        "JSON Payload Example"
+      ],
+      "requiredNumbers": ["$29", "50,000", "$0.80", "$149", "300,000", "$0.60", "$499", "1,250,000", "$0.45", "15000"],
+      "forbiddenBoilerplate": ["Cookie Preferences"]
+    },
+    "spa-table": {
+      "path": "bench/fixtures/spa-table.html",
+      "requiresJs": true,
+      "expectedRowCount": 6,
+      "requiredTokens": ["node-us-east", "412", "99.4%", "node-ap-jp", "510", "98.9%"],
+      "forbiddenPlaceholder": "Loading benchmark telemetry..."
+    },
+    "structured-catalog": {
+      "path": "bench/fixtures/structured-catalog.html",
+      "expectedItems": [
+        { "sku": "PIPE-001", "name": "EdgeFetch Standard", "monthlyUsd": 49, "sla": "99.9%" },
+        { "sku": "PIPE-002", "name": "RenderGrid Pro", "monthlyUsd": 199, "sla": null },
+        { "sku": "PIPE-003", "name": "OpenCrawler Core", "monthlyUsd": 0, "sla": "Community" },
+        { "sku": "PIPE-004", "name": "StealthProxy Enterprise", "monthlyUsd": null, "sla": "99.95%" }
+      ]
+    }
+  }
+}

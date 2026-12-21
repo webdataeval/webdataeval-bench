@@ -1,0 +1,142 @@
+{
+  "id": "bright-data",
+  "name": "Bright Data",
+  "shortName": "Bright Data",
+  "tagline": "Enterprise web unblocking, Fetch/Web Unlocker APIs, Scraping Browser, and 1,500+ pre-built scrapers.",
+  "category": "enterprise-unblocking",
+  "pricingModel": "pay-per-success-tiered",
+  "currency": "USD",
+  "verifiedAt": "2026-12-19",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://brightdata.com/pricing/web-unlocker",
+  "secondarySourceUrls": [
+    "https://brightdata.com/pricing",
+    "https://brightdata.com/pricing/scraping-browser",
+    "https://docs.brightdata.com/general/account/billing-and-pricing/free-tier.md",
+    "https://brightdata.com/llms.txt"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 5000,
+    "unit": "credits (1 credit = 1 request)",
+    "resetsMonthly": true,
+    "creditCardRequired": false,
+    "notes": "5,000 free credits/month shared across Web Unlocker, Fetch API, SERP API, Web Scraper API, Scraper Studio, and Browser API (5 credits/MB). Note: creating a Web Unlocker zone requires a verified business email and payment method for verification; usage does not auto-stop after free credits."
+  },
+  "billingPolicy": {
+    "rollover": "Monthly free credits reset on the 1st and do not roll over. Pre-paid PAYG wallet funds remain until spent.",
+    "failedRequests": "0 charge for failed requests, blocks, retries, or CAPTCHAs — pay only for successful results.",
+    "overage": "PAYG charges $1.50/1K requests with no monthly minimum. Scale plans include bundled requests and discounted per-1K overage rates (pre-commit plans do not receive the 5K monthly free credits).",
+    "annualDiscountNotes": "First deposit matched dollar-for-dollar up to $500 (promotional; excluded from recurring base cost calculations)."
+  },
+  "featuredProduct": "Web Unlocker API",
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free Tier",
+      "monthlyPriceUsd": 0,
+      "includedRequests": 5000,
+      "overagePer1kUsd": null,
+      "includesFreeAllowance": true,
+      "unlimitedConcurrency": false,
+      "rateLimitPerMin": 1000,
+      "selfServe": true
+    },
+    {
+      "id": "payg",
+      "name": "Pay-As-You-Go",
+      "monthlyPriceUsd": 0,
+      "includedRequests": 5000,
+      "overagePer1kUsd": 1.50,
+      "includesFreeAllowance": true,
+      "unlimitedConcurrency": true,
+      "rateLimitPerMin": null,
+      "selfServe": true
+    },
+    {
+      "id": "scale-499",
+      "name": "Scale ($499)",
+      "monthlyPriceUsd": 499,
+      "includedRequests": 383000,
+      "overagePer1kUsd": 1.30,
+      "includesFreeAllowance": false,
+      "unlimitedConcurrency": true,
+      "rateLimitPerMin": null,
+      "selfServe": true
+    },
+    {
+      "id": "scale-999",
+      "name": "Scale ($999)",
+      "monthlyPriceUsd": 999,
+      "includedRequests": 908000,
+      "overagePer1kUsd": 1.10,
+      "includesFreeAllowance": false,
+      "unlimitedConcurrency": true,
+      "rateLimitPerMin": null,
+      "selfServe": true
+    },
+    {
+      "id": "scale-1999",
+      "name": "Scale ($1,999)",
+      "monthlyPriceUsd": 1999,
+      "includedRequests": 2000000,
+      "overagePer1kUsd": 1.00,
+      "includesFreeAllowance": false,
+      "unlimitedConcurrency": true,
+      "rateLimitPerMin": null,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise (5M+)",
+      "monthlyPriceUsd": null,
+      "includedRequests": null,
+      "overagePer1kUsd": null,
+      "includesFreeAllowance": false,
+      "unlimitedConcurrency": true,
+      "rateLimitPerMin": null,
+      "selfServe": false
+    }
+  ],
+  "rateRules": {
+    "jsRenderingIncluded": true,
+    "antiBotIncluded": true,
+    "captchaSolvingIncluded": true,
+    "customJsonExtractionAddonPer1kUsd": null,
+    "scaleSliderSourceNote": "Scale slider tiers ($499/383K/$1.30, $999/908K/$1.10, $1,999/2M/$1.00) verified directly from embedded input.scale_slider[data-tiers] JSON on https://brightdata.com/pricing/web-unlocker.",
+    "notes": "Web Unlocker API includes automated proxy rotation, JS rendering, fingerprinting, and CAPTCHA solving in the single per-1K rate ($1.50 PAYG down to $1.00 Scale). Fetch API (Markdown + JSON-LD) also starts at $1.50/1K records. Custom LLM JSON extraction is not a fixed per-request surcharge on Web Unlocker (pair with your own LLM or Bright Data's pre-built Web Scraper API from $0.75-$1.50/1K records)."
+  },
+  "secondaryProducts": {
+    "fetchApiFromPer1kUsd": 1.50,
+    "webScraperApiFromPer1kUsd": 0.75,
+    "browserApiPaygPerGbUsd": 8.0,
+    "browserApiScaleTiers": [
+      { "monthlyPriceUsd": 499, "includedGb": 71, "effectivePerGbUsd": 7.0 },
+      { "monthlyPriceUsd": 999, "includedGb": 166, "effectivePerGbUsd": 6.0 },
+      { "monthlyPriceUsd": 1999, "includedGb": 399, "effectivePerGbUsd": 5.0 }
+    ]
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "Hard anti-bot, geo-restricted, or CAPTCHA-heavy targets where pay-only-for-success eliminates retry waste.",
+    "Predictable linear scaling with unlimited concurrency and no 25x-75x stealth proxy credit multipliers.",
+    "Enterprise compliance requirements (ISO/IEC 27001:2022, SOC 2 Type II, GDPR/CCPA, AWS/Azure Marketplace billing)."
+  ],
+  "whenNotToChoose": [
+    "Simple static blogs or documentation sites where $1.50/1K PAYG is much pricier than Crawl4AI Cloud ($0.10/1K plain) or ScrapingBee static ($0.19/1K).",
+    "Strict budget sandboxes where you want a hard auto-stop at $0: Bright Data free tier has no automatic stop once 5,000 credits run out.",
+    "All-in-one prompt-based LLM JSON extraction on arbitrary URLs without wiring your own LLM layer."
+  ],
+  "affiliate": {
+    "slug": "bright-data",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://brightdata.com/pricing/web-unlocker"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fixture 02: Client-Side Hydrated SPA Matrix — WebDataEval Bench</title>
+</head>
+<body>
+  <main>
+    <h1>Client-Hydrated Model Latency Matrix</h1>
+    <p>Static HTML fetchers see only the loading placeholder below. JavaScript-capable scrapers see the 6-row table hydrated 300ms after load.</p>
+    <div id="spa-root">Loading benchmark telemetry...</div>
+  </main>
+  <script>
+    const ROWS = [
+      { id: 'node-us-east', region: 'US-East', p50Ms: 412, p95Ms: 890, successPct: 99.4 },
+      { id: 'node-eu-west', region: 'EU-West', p50Ms: 468, p95Ms: 970, successPct: 99.1 },
+      { id: 'node-ap-sg', region: 'AP-Singapore', p50Ms: 535, p95Ms: 1120, successPct: 98.7 },
+      { id: 'node-us-west', region: 'US-West', p50Ms: 398, p95Ms: 840, successPct: 99.6 },
+      { id: 'node-eu-de', region: 'EU-Frankfurt', p50Ms: 451, p95Ms: 930, successPct: 99.3 },
+      { id: 'node-ap-jp', region: 'AP-Tokyo', p50Ms: 510, p95Ms: 1050, successPct: 98.9 }
+    ];
+    setTimeout(() => {
+      const root = document.getElementById('spa-root');
+      root.innerHTML = '<table><thead><tr><th>Node</th><th>Region</th><th>p50 (ms)</th><th>p95 (ms)</th><th>Success %</th></tr></thead><tbody>' +
+        ROWS.map(r => `<tr><td>${r.id}</td><td>${r.region}</td><td>${r.p50Ms}</td><td>${r.p95Ms}</td><td>${r.successPct}%</td></tr>`).join('') +
+        '</tbody></table>';
+    }, 300);
+  </script>
+</body>
+</html>

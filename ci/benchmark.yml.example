@@ -1,0 +1,21 @@
+name: Reproducible Benchmarks & Pricing Engine CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run standalone benchmark & pricing engine tests
+        run: npm test
+      - name: Recompute Benchmark #2 (LLM JSON vs Clean Markdown Cost)
+        run: npm run bench:json-cost

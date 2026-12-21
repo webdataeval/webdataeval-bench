@@ -1,0 +1,83 @@
+{
+  "id": "zenrows",
+  "name": "ZenRows",
+  "shortName": "ZenRows",
+  "tagline": "Unified AI web scraping infrastructure (Fetch, Extract, Crawl, Batch, Browser + MCP) with fixed 1x–25x credit multipliers and no 75x stealth cliff.",
+  "category": "ai-web-data-api",
+  "pricingModel": "shared-credit-subscription",
+  "currency": "USD",
+  "verifiedAt": "2026-12-21",
+  "effectiveDate": "2026-01-01",
+  "pricingSourceUrl": "https://www.zenrows.com/pricing",
+  "secondarySourceUrls": [
+    "https://docs.zenrows.com/first-steps/pricing.md",
+    "https://docs.zenrows.com/first-steps/billing.md",
+    "https://docs.zenrows.com/llms.txt"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 5000,
+    "unit": "credits",
+    "resetsMonthly": true,
+    "creditCardRequired": false,
+    "notes": "Free plan includes 5,000 credits/month (5 concurrent requests, 5 MB max response). Does not include ZenRows Browser, js_instructions, standalone Residential Proxies, or top-ups."
+  },
+  "billingPolicy": {
+    "rollover": "Plan credits expire at renewal; purchased top-up credits roll over once into the next billing period. Upgrading immediately carries unused credits over as bonus credits.",
+    "failedRequests": "Pay only for successful requests; failed/retried requests cost 0 credits. HTTP 404 and 410 count as successful results.",
+    "overage": "Up to 10 top-up packs per billing period (sized per rung) with automatic threshold top-ups optional. No traditional PAYG on zenrows.com accounts (agent storefront supports $0.50/1K credits PAYG, min 10K).",
+    "annualDiscountNotes": "Pay for 10 months, get 12 (~16.7% savings) with the full year's credit balance granted upfront."
+  },
+  "plans": [
+    { "id": "free", "name": "Free", "tier": "Free", "monthlyPriceUsd": 0, "annualMonthlyPriceUsd": 0, "includedCredits": 5000, "concurrency": 5, "topUpCredits": null, "topUpPriceUsd": null, "selfServe": true },
+    { "id": "b1", "name": "Build B1", "tier": "Build", "monthlyPriceUsd": 19, "annualMonthlyPriceUsd": 15.83, "includedCredits": 45000, "concurrency": 20, "topUpCredits": 11000, "topUpPriceUsd": 6.5, "selfServe": true },
+    { "id": "b2", "name": "Build B2", "tier": "Build", "monthlyPriceUsd": 29, "annualMonthlyPriceUsd": 24.17, "includedCredits": 80000, "concurrency": 20, "topUpCredits": 13000, "topUpPriceUsd": 6.5, "selfServe": true },
+    { "id": "b3", "name": "Build B3", "tier": "Build", "monthlyPriceUsd": 39, "annualMonthlyPriceUsd": 32.5, "includedCredits": 120000, "concurrency": 20, "topUpCredits": 43000, "topUpPriceUsd": 19.5, "selfServe": true },
+    { "id": "l1", "name": "Launch L1", "tier": "Launch", "monthlyPriceUsd": 69, "annualMonthlyPriceUsd": 57.5, "includedCredits": 250000, "concurrency": 50, "topUpCredits": 50000, "topUpPriceUsd": 19.5, "selfServe": true },
+    { "id": "l2", "name": "Launch L2", "tier": "Launch", "monthlyPriceUsd": 99, "annualMonthlyPriceUsd": 82.5, "includedCredits": 500000, "concurrency": 50, "topUpCredits": 70000, "topUpPriceUsd": 19.5, "selfServe": true },
+    { "id": "l3", "name": "Launch L3", "tier": "Launch", "monthlyPriceUsd": 129, "annualMonthlyPriceUsd": 107.5, "includedCredits": 700000, "concurrency": 50, "topUpCredits": 175000, "topUpPriceUsd": 45.5, "selfServe": true },
+    { "id": "g1", "name": "Growth G1", "tier": "Growth", "monthlyPriceUsd": 199, "annualMonthlyPriceUsd": 165.83, "includedCredits": 1200000, "concurrency": 100, "topUpCredits": 224000, "topUpPriceUsd": 52, "selfServe": true },
+    { "id": "g2", "name": "Growth G2", "tier": "Growth", "monthlyPriceUsd": 279, "annualMonthlyPriceUsd": 232.5, "includedCredits": 2000000, "concurrency": 100, "topUpCredits": 400000, "topUpPriceUsd": 78, "selfServe": true },
+    { "id": "g3", "name": "Growth G3", "tier": "Growth", "monthlyPriceUsd": 399, "annualMonthlyPriceUsd": 332.5, "includedCredits": 3000000, "concurrency": 100, "topUpCredits": 525000, "topUpPriceUsd": 97.5, "selfServe": true },
+    { "id": "s1", "name": "Scale S1", "tier": "Scale", "monthlyPriceUsd": 549, "annualMonthlyPriceUsd": 457.5, "includedCredits": 5000000, "concurrency": 200, "topUpCredits": 845000, "topUpPriceUsd": 130, "selfServe": true },
+    { "id": "s2", "name": "Scale S2", "tier": "Scale", "monthlyPriceUsd": 749, "annualMonthlyPriceUsd": 624.17, "includedCredits": 8000000, "concurrency": 200, "topUpCredits": 1240000, "topUpPriceUsd": 163, "selfServe": true },
+    { "id": "s3", "name": "Scale S3", "tier": "Scale", "monthlyPriceUsd": 999, "annualMonthlyPriceUsd": 832.5, "includedCredits": 12500000, "concurrency": 200, "topUpCredits": 1800000, "topUpPriceUsd": 200, "selfServe": true },
+    { "id": "s4", "name": "Scale S4", "tier": "Scale", "monthlyPriceUsd": 1999, "annualMonthlyPriceUsd": 1665.83, "includedCredits": 28000000, "concurrency": 300, "topUpCredits": 4000000, "topUpPriceUsd": 400, "selfServe": true },
+    { "id": "s5", "name": "Scale S5", "tier": "Scale", "monthlyPriceUsd": 2999, "annualMonthlyPriceUsd": 2499.17, "includedCredits": 45000000, "concurrency": 400, "topUpCredits": 6000000, "topUpPriceUsd": 560, "selfServe": true },
+    { "id": "enterprise", "name": "Enterprise", "tier": "Enterprise", "monthlyPriceUsd": null, "annualMonthlyPriceUsd": null, "includedCredits": null, "concurrency": null, "topUpCredits": null, "topUpPriceUsd": null, "selfServe": false }
+  ],
+  "creditRules": {
+    "standardCredits": 1,
+    "jsRenderingCredits": 5,
+    "premiumProxyCredits": 10,
+    "protectedJsPremiumCredits": 25,
+    "residentialProxyCreditsPerGb": 25000,
+    "browserSessionCreditsPerMin": 5,
+    "markdownAddonCredits": 0,
+    "extractAutoAddonCredits": 0,
+    "notes": "Fixed Fetch weights across every plan: 1 credit standard, 5 credits JS rendering, 10 credits Premium Proxies, 25 credits JS + Premium Proxies (protected). No 75x stealth multiplier. response_type=markdown and extract=auto draw no extra surcharge beyond underlying Fetch weight. Shared balance also covers Crawl, Batch, Browser (25K cr/GB + 5 cr/min), and standalone Residential Proxies (25K cr/GB)."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "Mixed anti-bot workloads where ScrapingBee/ScraperAPI hit 75x stealth multipliers: ZenRows caps protected JS + residential requests at 25 credits across all plans.",
+    "Teams wanting one shared credit balance across Fetch, Crawl, Batch, ZenRows Browser, and MCP (`https://mcp.zenrows.com/mcp`) starting at $19/mo Build B1 (plus 5,000 free monthly credits).",
+    "Granular budget scaling across 14 self-serve rungs ($19 to $2,999/mo) with 1-period top-up rollover and unused credit carry-over on upgrade."
+  ],
+  "whenNotToChoose": [
+    "100% JavaScript-heavy RAG Markdown pipelines without hard anti-bot: Firecrawl ($99 for 100K JS pages at 1 cr/page) costs less than ZenRows' 5x JS credit weight ($99 Launch L2 = 100K JS pages, but 20% anti-bot pushes ZenRows to 900K credits / $199 G1).",
+    "Spiky zero-commitment workloads: zenrows.com accounts have no $0-minimum PAYG (unlike Bright Data $1.50/1K PAYG); agentic PAYG ($0.50/1K) applies only at agents.zenrows.com.",
+    "Free tier browser automation: ZenRows Browser and js_instructions require at least Build B1 ($19/mo)."
+  ],
+  "affiliate": {
+    "slug": "zenrows",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://www.zenrows.com/pricing"
+  }
+}

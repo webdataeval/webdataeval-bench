@@ -1,0 +1,27 @@
+{
+  "name": "webdataeval-bench",
+  "version": "1.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Reproducible, zero-third-party-target owned-fixture benchmark suite for measuring HTML vs Headless Chrome vs Clean Markdown token compression and AI scraping API monthly billing math.",
+  "homepage": "https://webdataeval.com/methodology/",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test bench.test.mjs",
+    "bench:html-md": "node run-benchmark.mjs",
+    "bench:json-cost": "node run-json-benchmark.mjs",
+    "bench:all": "node run-benchmark.mjs && node run-json-benchmark.mjs"
+  },
+  "keywords": [
+    "web-scraping",
+    "benchmark",
+    "rag",
+    "llm",
+    "markdown",
+    "token-optimization",
+    "ai-agents",
+    "mcp"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "oxylabs",
+  "name": "Oxylabs",
+  "shortName": "Oxylabs",
+  "tagline": "Unified credit-based Web API (/scrape & /search) and enterprise proxy suite billed per 1,000 results.",
+  "category": "enterprise-scraper-api",
+  "pricingModel": "shared-credit-subscription",
+  "currency": "USD",
+  "verifiedAt": "2026-12-19",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://oxylabs.io/products/web-api/scrape/pricing",
+  "secondarySourceUrls": [
+    "https://developers.oxylabs.io/dashboard/credit-based-billing.md",
+    "https://developers.oxylabs.io/dashboard/upgrading-downgrading-top-ups.md",
+    "https://developers.oxylabs.io/products/web-api/for-agents.md",
+    "https://developers.oxylabs.io/products/web-api/scrape/ai-parsing.md"
+  ],
+  "freeTier": {
+    "available": false,
+    "credits": null,
+    "unit": null,
+    "resetsMonthly": false,
+    "creditCardRequired": null,
+    "notes": "No self-serve recurring free tier. Free trials are available upon inquiry (subject to approval)."
+  },
+  "billingPolicy": {
+    "rollover": "Unused monthly plan credits and top-up funds expire at the end of the billing cycle unless you upgrade before cycle end (upgrades preserve carry-over).",
+    "failedRequests": "Failed server-side requests (e.g. 500 after retries) are not charged; client-side timeouts below ~150s can still be billed if server completes the scrape.",
+    "overage": "No automatic overage allowance — service pauses at $0 balance. Paid plans allow unlimited manual top-ups of any USD amount at the active plan's per-1K rates.",
+    "annualDiscountNotes": "Self-service purchases are non-refundable; VAT may apply."
+  },
+  "featuredProduct": "Web API /scrape (Custom Domains)",
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "monthlyPriceUsd": 15,
+      "customNonJsPer1kUsd": 1.00,
+      "customJsPer1kUsd": 1.50,
+      "aiParsingAddonPer1kUsd": 3.00,
+      "googleNonJsPer1kUsd": 1.00,
+      "googleJsPer1kUsd": 1.35,
+      "amazonNonJsPer1kUsd": 0.50,
+      "unlimitedTopUps": true,
+      "selfServe": true
+    },
+    {
+      "id": "basic",
+      "name": "Basic",
+      "monthlyPriceUsd": 100,
+      "customNonJsPer1kUsd": 0.90,
+      "customJsPer1kUsd": 1.40,
+      "aiParsingAddonPer1kUsd": 3.00,
+      "googleNonJsPer1kUsd": 0.90,
+      "googleJsPer1kUsd": 1.30,
+      "amazonNonJsPer1kUsd": 0.45,
+      "unlimitedTopUps": true,
+      "selfServe": true
+    },
+    {
+      "id": "flexible",
+      "name": "Flexible",
+      "monthlyPriceUsd": 500,
+      "customNonJsPer1kUsd": 0.80,
+      "customJsPer1kUsd": 1.30,
+      "aiParsingAddonPer1kUsd": 3.00,
+      "googleNonJsPer1kUsd": 0.70,
+      "googleJsPer1kUsd": 1.15,
+      "amazonNonJsPer1kUsd": 0.35,
+      "unlimitedTopUps": true,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "monthlyPriceUsd": 2500,
+      "customNonJsPer1kUsd": 0.75,
+      "customJsPer1kUsd": 1.22,
+      "aiParsingAddonPer1kUsd": 3.00,
+      "googleNonJsPer1kUsd": 0.50,
+      "googleJsPer1kUsd": 0.90,
+      "amazonNonJsPer1kUsd": 0.25,
+      "unlimitedTopUps": true,
+      "selfServe": false
+    }
+  ],
+  "rateRules": {
+    "antiBotIncluded": true,
+    "markdownOutputIncluded": true,
+    "aiParsingAdditive": true,
+    "notes": "Web API /scrape returns Markdown, HTML, or JSON via one shared credit balance. Anti-bot unblocking is built in. Enabling Custom AI Parsing (output: ['json'] with json.prompt/schema) adds $3.00 per 1,000 parsed pages on top of the base /scrape rate."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "Mixed scraping workloads (Amazon at $0.25-$0.50/1K, Google SERP, and custom domains) funded from one shared credit balance.",
+    "You want low-entry $15/mo commitment with transparent per-1K USD rates and unlimited top-ups instead of rigid credit buckets.",
+    "JS-heavy and protected custom sites where $1.30-$1.50/1K beats high credit-multiplier APIs."
+  ],
+  "whenNotToChoose": [
+    "Zero-budget prototyping: no instant self-serve recurring free tier (trial requires inquiry).",
+    "Heavy custom AI JSON extraction: the +$3.00/1K AI parsing surcharge triples or quadruples per-page spend.",
+    "Unmonitored automated pipelines: balance hits $0 and pauses with no automatic overage buffer unless topped up manually."
+  ],
+  "affiliate": {
+    "slug": "oxylabs",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://oxylabs.io/products/web-api/scrape/pricing"
+  }
+}

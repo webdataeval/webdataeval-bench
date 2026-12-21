@@ -1,0 +1,147 @@
+{
+  "id": "scrapingbee",
+  "name": "ScrapingBee",
+  "shortName": "ScrapingBee",
+  "tagline": "Developer-friendly HTML, Markdown, and AI extraction API with tiered credit multipliers for JS and proxies.",
+  "category": "scraping-api",
+  "pricingModel": "credit-subscription-no-overage",
+  "currency": "USD",
+  "verifiedAt": "2026-12-19",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://www.scrapingbee.com/pricing/",
+  "secondarySourceUrls": [
+    "https://www.scrapingbee.com/llms/html-api.txt",
+    "https://www.scrapingbee.com/llms/data-extraction.txt",
+    "https://www.scrapingbee.com/llms/usage-api.txt"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 1000,
+    "unit": "one-time trial credits",
+    "resetsMonthly": false,
+    "creditCardRequired": false,
+    "notes": "1,000 free API credits for trial (no credit card required; one-time trial, not a recurring monthly free plan)."
+  },
+  "billingPolicy": {
+    "rollover": "API credits are valid for one month and do not roll over.",
+    "failedRequests": "Failed requests are not billed against credits (0 credits on total failure; Auto-Mode bills only the tier that succeeds).",
+    "overage": "Fixed monthly credit buckets without self-serve per-credit overage; higher credit volume requires moving up to the next tier.",
+    "annualDiscountNotes": "All published prices are exclusive of VAT."
+  },
+  "plans": [
+    {
+      "id": "hobby",
+      "name": "Hobby",
+      "monthlyPriceUsd": 19,
+      "includedCredits": 100000,
+      "concurrentRequests": 25,
+      "selfServe": true
+    },
+    {
+      "id": "freelance",
+      "name": "Freelance",
+      "monthlyPriceUsd": 49,
+      "includedCredits": 250000,
+      "concurrentRequests": 50,
+      "selfServe": true
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "monthlyPriceUsd": 99,
+      "includedCredits": 1000000,
+      "concurrentRequests": 100,
+      "selfServe": true
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "monthlyPriceUsd": 249,
+      "includedCredits": 3000000,
+      "concurrentRequests": 200,
+      "selfServe": true
+    },
+    {
+      "id": "business-plus",
+      "name": "Business+",
+      "monthlyPriceUsd": 599,
+      "includedCredits": 8000000,
+      "concurrentRequests": 400,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-14",
+      "name": "Enterprise 14",
+      "monthlyPriceUsd": 999,
+      "includedCredits": 14000000,
+      "concurrentRequests": 500,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-24",
+      "name": "Enterprise 24",
+      "monthlyPriceUsd": 1599,
+      "includedCredits": 24000000,
+      "concurrentRequests": 600,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-41",
+      "name": "Enterprise 41",
+      "monthlyPriceUsd": 2399,
+      "includedCredits": 41000000,
+      "concurrentRequests": 700,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-69",
+      "name": "Enterprise 69",
+      "monthlyPriceUsd": 3599,
+      "includedCredits": 69000000,
+      "concurrentRequests": 800,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-120",
+      "name": "Enterprise 120",
+      "monthlyPriceUsd": 5799,
+      "includedCredits": 120000000,
+      "concurrentRequests": 900,
+      "selfServe": true
+    }
+  ],
+  "creditRules": {
+    "staticNoJsCredits": 1,
+    "jsRenderingCredits": 5,
+    "premiumProxyNoJsCredits": 10,
+    "premiumProxyJsCredits": 25,
+    "stealthProxyJsCredits": 75,
+    "aiExtractionAddonCredits": 5,
+    "cssExtractRulesAddonCredits": 0,
+    "defaultRenderJs": true,
+    "notes": "render_js defaults to true (5 credits/page). Setting render_js=false drops static requests to 1 credit. Premium residential proxies cost 10 credits (no JS) or 25 credits (with JS); Stealth proxy requires JS and costs 75 credits. AI extraction (ai_query / ai_extract_rules) adds +5 credits on top of the underlying request."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "High-volume static HTML scraping (render_js=false): Hobby gives 100,000 pages for $19/mo and Startup gives 1,000,000 pages for $99/mo.",
+    "Structured CSS/XPath extraction (extract_rules) with zero extra credit surcharge, plus built-in Google/Amazon/YouTube endpoints.",
+    "Teams that want Auto-Mode (mode=auto + max_cost) to escalate proxy tiers only when needed."
+  ],
+  "whenNotToChoose": [
+    "Anti-bot heavy targets requiring Premium (25x) or Stealth (75x) proxies: 100k Stealth requests burn 7.5M credits ($599/mo Business+) vs $143-$150 on Bright Data.",
+    "Forgetting render_js=false on static pages burns 5x credits by default.",
+    "Unpredictable spiky workloads: unused credits expire monthly and there is no small-increment PAYG overage."
+  ],
+  "affiliate": {
+    "slug": "scrapingbee",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://www.scrapingbee.com/pricing/"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "decodo",
+  "name": "Decodo",
+  "shortName": "Decodo",
+  "tagline": "Unified Web Data API (/scrape, /search, /crawl, /map) with dollar-balance tiers ($0–$1,499), 10K free plan, and OAuth MCP.",
+  "category": "web-data-api",
+  "website": "https://decodo.com/",
+  "pricingSourceUrl": "https://help.decodo.com/docs/web-data-api-billing",
+  "verifiedAt": "2026-12-21",
+  "pricingModel": "monthly-dollar-balance-per-1k-rates",
+  "currency": "USD",
+  "summary": "Decodo (formerly Smartproxy) Web Data API unifies /scrape, /search, /crawl, and /map under one API key with dollar-balance tiers ($0 Free through $1,499/mo). Standard proxy starts at $0.50/1K down to $0.15/1K; Premium proxy + JS starts at $1.50/1K down to $0.85/1K. You only pay for successful requests, and $1+ top-ups stay on your current tier rates (expiring at month-end).",
+  "freeTier": {
+    "available": true,
+    "credits": 10000,
+    "unit": "requests",
+    "resetsMonthly": true,
+    "monthlyFreeBalanceUsd": 5,
+    "upToStandardPages": 10000,
+    "upToPremiumPages": 5000,
+    "creditCardRequired": false,
+    "note": "Free Web Data API plan includes up to 10K standard pages ($5 equivalent balance, 10 req/s) without a credit card. Caution: activating the Free Web Data API plan waives 14-day refund eligibility on later Web Data API purchases."
+  },
+  "billingPolicy": {
+    "rollover": "Monthly plan balances and mid-cycle Web Data API top-ups ($1 min) expire at the end of the same billing month with zero rollover.",
+    "failedRequests": "Only successful requests are billed; server-side failures (500, 524, 613) are never charged on /scrape or /crawl (/map bills per fetch including failed fetches).",
+    "overage": "Self-serve top-up in the dashboard starting at $1, billed at your current plan tier's per-1K rates."
+  },
+  "rateRules": {
+    "defaultProxyPool": "premium",
+    "topUpMinUsd": 1,
+    "topUpRollsOver": false,
+    "llmTemplatePer1kUsd": 1.5,
+    "updatedSearchPer1kUsd": 1.0,
+    "markdownOutputExtraUsd": 0,
+    "builtInArbitraryLlmJson": false,
+    "mcpEndpoint": "https://mcp.decodo.com/mcp",
+    "mcpOAuthSupported": true,
+    "mcpHostedToolCount": 24,
+    "mcpLocalToolCount": 32,
+    "failedRequestsBilled": false,
+    "mapMaxFetchesPerCall": 27
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyPriceUsd": 0,
+      "monthlyBalanceUsd": 5,
+      "rateLimitRps": 10,
+      "standardPer1kUsd": 0.5,
+      "standardJsPer1kUsd": 0.75,
+      "premiumPer1kUsd": 1.0,
+      "premiumJsPer1kUsd": 1.5,
+      "topUpAllowed": false,
+      "selfServe": true
+    },
+    {
+      "id": "regular-19",
+      "name": "Regular $19",
+      "monthlyPriceUsd": 19,
+      "monthlyBalanceUsd": 19,
+      "rateLimitRps": 10,
+      "standardPer1kUsd": 0.5,
+      "standardJsPer1kUsd": 0.75,
+      "premiumPer1kUsd": 1.0,
+      "premiumJsPer1kUsd": 1.5,
+      "topUpAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "regular-49",
+      "name": "Regular $49",
+      "monthlyPriceUsd": 49,
+      "monthlyBalanceUsd": 49,
+      "rateLimitRps": 25,
+      "standardPer1kUsd": 0.4,
+      "standardJsPer1kUsd": 0.65,
+      "premiumPer1kUsd": 0.75,
+      "premiumJsPer1kUsd": 1.25,
+      "topUpAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "regular-99",
+      "name": "Regular $99",
+      "monthlyPriceUsd": 99,
+      "monthlyBalanceUsd": 99,
+      "rateLimitRps": 50,
+      "standardPer1kUsd": 0.3,
+      "standardJsPer1kUsd": 0.6,
+      "premiumPer1kUsd": 0.7,
+      "premiumJsPer1kUsd": 1.1,
+      "topUpAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "regular-249",
+      "name": "Regular $249",
+      "monthlyPriceUsd": 249,
+      "monthlyBalanceUsd": 249,
+      "rateLimitRps": 100,
+      "standardPer1kUsd": 0.2,
+      "standardJsPer1kUsd": 0.55,
+      "premiumPer1kUsd": 0.65,
+      "premiumJsPer1kUsd": 1.0,
+      "topUpAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-499",
+      "name": "Enterprise $499",
+      "monthlyPriceUsd": 499,
+      "monthlyBalanceUsd": 499,
+      "rateLimitRps": 150,
+      "standardPer1kUsd": 0.18,
+      "standardJsPer1kUsd": 0.5,
+      "premiumPer1kUsd": 0.6,
+      "premiumJsPer1kUsd": 0.95,
+      "topUpAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise-999",
+      "name": "Enterprise $999",
+      "monthlyPriceUsd": 999,
+      "monthlyBalanceUsd": 999,
+      "rateLimitRps": 200,
+      "standardPer1kUsd": 0.16,
+      "standardJsPer1kUsd": 0.45,
+      "premiumPer1kUsd": 0.55,
+      "premiumJsPer1kUsd": 0.9,
+      "topUpAllowed": true,
+      "selfServe": true
+    },
+    {
+      "id": "scale-1499",
+      "name": "Scale $1,499",
+      "monthlyPriceUsd": 1499,
+      "monthlyBalanceUsd": 1499,
+      "rateLimitRps": 200,
+      "standardPer1kUsd": 0.15,
+      "standardJsPer1kUsd": 0.4,
+      "premiumPer1kUsd": 0.5,
+      "premiumJsPer1kUsd": 0.85,
+      "topUpAllowed": true,
+      "selfServe": true
+    }
+  ],
+  "hiddenCostTraps": [
+    "proxy_pool defaults to 'premium' on /scrape: if you omit proxy_pool:'standard' on plain HTML targets, you pay 2x more ($1.00/1K vs $0.50/1K on Free/$19, or $0.70/1K vs $0.30/1K on $99).",
+    "Mid-cycle Web Data API top-ups ($1 minimum) expire at the end of the same billing month with zero rollover — opposite to Decodo's residential proxy GB auto top-up which rolls over.",
+    "Activating the Free Web Data API plan (up to 10K requests, no card) waives 14-day refund eligibility on subsequent Web Data API purchases.",
+    "/map bills per fetch (target page + robots.txt + up to 25 sitemaps = up to 27 requests per call), and failed /map fetches are still billed.",
+    "No arbitrary LLM JSON schema extraction built into /scrape — target templates cover Google, Amazon, Walmart, TikTok, and ChatGPT/Gemini/Google AI Mode ($1.50/1K flat), so custom schemas require an external LLM."
+  ],
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": false,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "Mixed static + JS + protected scraping where transparent per-1K dollar-balance tiers ($0.50→$0.15 standard, $1.50→$0.85 premium+JS) beat 25x–75x credit-multiplier cliffs.",
+    "AI agent & RAG workflows wanting one unified API key for /scrape, /search, /crawl, and /map plus OAuth-enabled hosted MCP (https://mcp.decodo.com/mcp) and a no-card 10K/mo free tier.",
+    "Teams migrating from legacy Smartproxy or comparing Oxylabs Web Scraper API who want lower entry pricing ($19–$99) with high req/s rate limits (10–200 req/s)."
+  ],
+  "whenNotToChoose": [
+    "Avoid Decodo if you want built-in arbitrary LLM schema JSON extraction, PII redaction, or native RAG change-tracking in one API call — use Firecrawl instead.",
+    "Avoid Decodo if you specifically need thousands of pre-built third-party social/business scrapers (LinkedIn, Instagram, Google Maps) without writing target parsers — Apify Store Actors are faster to deploy.",
+    "Avoid relying on Decodo Web Data API top-ups for spiky seasonal workloads if you expect unused balance to carry over — unused Web Data API top-ups expire at billing cycle end (Crawl4AI Cloud extra credits never expire; ZenRows top-ups roll over 1 period)."
+  ],
+  "affiliate": {
+    "slug": "decodo",
+    "hasAffiliateProgram": false,
+    "officialUrl": "https://decodo.com/scraping/web",
+    "programUrl": "https://decodo.com/proxy-affiliate-program",
+    "signupUrl": "https://decodo.firstpromoter.com",
+    "commissionSummary": "Up to 50% revenue share (FirstPromoter; excludes crypto payments)",
+    "status": "pending-application"
+  },
+  "sources": [
+    {
+      "label": "Decodo Web Data API Billing Docs (Markdown)",
+      "url": "https://help.decodo.com/docs/web-data-api-billing.md",
+      "verifiedAt": "2026-12-21"
+    },
+    {
+      "label": "Decodo Web Data API Top-Up Policy (Markdown)",
+      "url": "https://help.decodo.com/docs/web-data-api-top-up.md",
+      "verifiedAt": "2026-12-21"
+    },
+    {
+      "label": "Decodo Free Plan & Trials Docs (Markdown)",
+      "url": "https://help.decodo.com/docs/trials.md",
+      "verifiedAt": "2026-12-21"
+    },
+    {
+      "label": "Decodo Hosted MCP Server Docs (Markdown)",
+      "url": "https://help.decodo.com/docs/mcp.md",
+      "verifiedAt": "2026-12-21"
+    },
+    {
+      "label": "Decodo Web Scraping API Product Page (JSON-LD Offers)",
+      "url": "https://decodo.com/scraping/web",
+      "verifiedAt": "2026-12-21"
+    }
+  ]
+}

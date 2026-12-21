@@ -1,0 +1,138 @@
+{
+  "version": "1.0",
+  "runDate": "2026-12-20",
+  "environment": {
+    "runtime": "Node v24.14.1",
+    "headlessEngine": "Local Chromium (--headless=new --virtual-time-budget=1500)",
+    "targetScope": "Owned synthetic HTML/SPA fixtures in bench/fixtures/ (zero third-party sites tested)",
+    "tokenFormula": "ceil(chars / 4) approximation"
+  },
+  "summary": {
+    "fixturesTested": 3,
+    "staticHttpPassed": 1,
+    "headlessDomPassed": 2,
+    "headlessMarkdownPassed": 3,
+    "totalRawHtmlTokens": 1227,
+    "totalCleanMarkdownTokens": 459,
+    "overallTokenReductionPct": 62.6
+  },
+  "fixtures": [
+    {
+      "id": "static-docs",
+      "file": "bench/fixtures/static-docs.html",
+      "staticHttp": {
+        "avgMs": 10.6,
+        "bytes": 1329,
+        "estTokens": 332,
+        "score": {
+          "passed": false,
+          "recallPct": 100,
+          "boilerplateLeaked": true,
+          "detail": "3/3 headings, 10/10 figures, boilerplate=leaked"
+        }
+      },
+      "headlessDom": {
+        "ms": 1253,
+        "bytes": 1370,
+        "estTokens": 342,
+        "score": {
+          "passed": false,
+          "recallPct": 100,
+          "boilerplateLeaked": true,
+          "detail": "3/3 headings, 10/10 figures, boilerplate=leaked"
+        }
+      },
+      "headlessMarkdown": {
+        "totalMs": 1255,
+        "parseMs": 1.98,
+        "bytes": 687,
+        "estTokens": 172,
+        "tokenSavingsPct": 49.7,
+        "score": {
+          "passed": true,
+          "recallPct": 100,
+          "boilerplateLeaked": false,
+          "detail": "3/3 headings, 10/10 figures, boilerplate=clean"
+        }
+      }
+    },
+    {
+      "id": "spa-table",
+      "file": "bench/fixtures/spa-table.html",
+      "staticHttp": {
+        "avgMs": 2.6,
+        "bytes": 1469,
+        "estTokens": 367,
+        "score": {
+          "passed": false,
+          "recallPct": 0,
+          "boilerplateLeaked": true,
+          "detail": "0/6 hydrated tokens, placeholder=present"
+        }
+      },
+      "headlessDom": {
+        "ms": 1234,
+        "bytes": 2112,
+        "estTokens": 528,
+        "score": {
+          "passed": true,
+          "recallPct": 100,
+          "boilerplateLeaked": false,
+          "detail": "6/6 hydrated tokens, placeholder=replaced"
+        }
+      },
+      "headlessMarkdown": {
+        "totalMs": 1234.2,
+        "parseMs": 0.18,
+        "bytes": 530,
+        "estTokens": 133,
+        "tokenSavingsPct": 74.8,
+        "score": {
+          "passed": true,
+          "recallPct": 100,
+          "boilerplateLeaked": false,
+          "detail": "6/6 hydrated tokens, placeholder=replaced"
+        }
+      }
+    },
+    {
+      "id": "structured-catalog",
+      "file": "bench/fixtures/structured-catalog.html",
+      "staticHttp": {
+        "avgMs": 1.9,
+        "bytes": 1387,
+        "estTokens": 347,
+        "score": {
+          "passed": true,
+          "recallPct": 100,
+          "boilerplateLeaked": false,
+          "detail": "4/4 catalog items, null/custom markers=preserved"
+        }
+      },
+      "headlessDom": {
+        "ms": 1275,
+        "bytes": 1427,
+        "estTokens": 357,
+        "score": {
+          "passed": true,
+          "recallPct": 100,
+          "boilerplateLeaked": false,
+          "detail": "4/4 catalog items, null/custom markers=preserved"
+        }
+      },
+      "headlessMarkdown": {
+        "totalMs": 1275.1,
+        "parseMs": 0.09,
+        "bytes": 614,
+        "estTokens": 154,
+        "tokenSavingsPct": 56.9,
+        "score": {
+          "passed": true,
+          "recallPct": 100,
+          "boilerplateLeaked": false,
+          "detail": "4/4 catalog items, null/custom markers=preserved"
+        }
+      }
+    }
+  ]
+}

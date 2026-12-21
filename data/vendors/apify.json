@@ -1,0 +1,147 @@
+{
+  "id": "apify",
+  "name": "Apify",
+  "shortName": "Apify",
+  "tagline": "Serverless Actor marketplace and cloud web scraping platform billed by Compute Units (CU) or pay-per-event.",
+  "category": "actor-platform",
+  "pricingModel": "prepaid-usage-compute",
+  "currency": "USD",
+  "verifiedAt": "2026-12-19",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://apify.com/pricing",
+  "secondarySourceUrls": [
+    "https://apify.com/pricing.md",
+    "https://docs.apify.com/account/subscriptions.md",
+    "https://docs.apify.com/account/limits.md",
+    "https://apify.com/apify/website-content-crawler.md"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 5,
+    "unit": "USD prepaid usage",
+    "resetsMonthly": true,
+    "creditCardRequired": false,
+    "notes": "$5/month prepaid platform usage at $0.20/CU (16 GB max RAM, 5 concurrent runs). Services pause when exhausted; no PAYG."
+  },
+  "billingPolicy": {
+    "rollover": "Unused prepaid platform usage expires at the end of each billing cycle (no rollover).",
+    "failedRequests": "Pay-per-usage Actors bill actual compute (CU) and proxy bandwidth consumed, including retries. Pay-per-event Actors vary by developer.",
+    "overage": "Paid plans convert 100% of subscription fee into prepaid usage credits; optional PAYG overage up to plan max limit ($100 Starter, $1,000 Scale, $5,000 Business).",
+    "annualDiscountNotes": "10% discount on paid plans billed annually."
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyPriceUsd": 0,
+      "annualMonthlyPriceUsd": 0,
+      "prepaidUsageUsd": 5,
+      "maxUsageLimitUsd": 5,
+      "cuPriceUsd": 0.20,
+      "residentialProxyPerGbUsd": 8.0,
+      "datacenterIpsIncluded": 5,
+      "maxSingleRunRamGb": 16,
+      "maxCombinedRamGb": 16,
+      "maxRamGb": 16,
+      "maxConcurrentRuns": 5,
+      "selfServe": true
+    },
+    {
+      "id": "starter",
+      "name": "Starter",
+      "monthlyPriceUsd": 19,
+      "annualMonthlyPriceUsd": 17,
+      "prepaidUsageUsd": 19,
+      "maxUsageLimitUsd": 100,
+      "cuPriceUsd": 0.20,
+      "residentialProxyPerGbUsd": 8.0,
+      "datacenterIpsIncluded": 30,
+      "maxSingleRunRamGb": 32,
+      "maxCombinedRamGb": 64,
+      "maxRamGb": 64,
+      "maxConcurrentRuns": 32,
+      "selfServe": true
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "monthlyPriceUsd": 199,
+      "annualMonthlyPriceUsd": 179,
+      "prepaidUsageUsd": 199,
+      "maxUsageLimitUsd": 1000,
+      "cuPriceUsd": 0.16,
+      "residentialProxyPerGbUsd": 7.5,
+      "datacenterIpsIncluded": 200,
+      "maxSingleRunRamGb": 32,
+      "maxCombinedRamGb": 256,
+      "maxRamGb": 256,
+      "maxConcurrentRuns": 128,
+      "selfServe": true
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "monthlyPriceUsd": 999,
+      "annualMonthlyPriceUsd": 899,
+      "prepaidUsageUsd": 999,
+      "maxUsageLimitUsd": 5000,
+      "cuPriceUsd": 0.13,
+      "residentialProxyPerGbUsd": 7.0,
+      "datacenterIpsIncluded": 500,
+      "maxSingleRunRamGb": 32,
+      "maxCombinedRamGb": 512,
+      "maxRamGb": 512,
+      "maxConcurrentRuns": 256,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "monthlyPriceUsd": null,
+      "annualMonthlyPriceUsd": null,
+      "prepaidUsageUsd": null,
+      "maxUsageLimitUsd": null,
+      "cuPriceUsd": null,
+      "residentialProxyPerGbUsd": null,
+      "datacenterIpsIncluded": null,
+      "maxSingleRunRamGb": null,
+      "maxCombinedRamGb": null,
+      "maxRamGb": null,
+      "maxConcurrentRuns": null,
+      "selfServe": false
+    }
+  ],
+  "computeModel": {
+    "cuDefinition": "1 CU = 1 GB RAM running for 1 hour",
+    "isPageEstimate": true,
+    "staticCuPer1kPages": 0.8,
+    "jsCuPer1kPages": 5.0,
+    "jsCuRangePer1kPages": [2.0, 20.0],
+    "antiBotResidentialGbPer1kPages": 0.45,
+    "jsonLlmPassThroughPer1kPagesUsd": 2.0,
+    "notes": "Apify bills actual compute (CU) and proxy GB rather than flat per-page fees. Page-level estimates use Apify's official Website Content Crawler guidance (~0.8 CU/1k raw HTTP pages; 2-20 CU/1k headless browser pages, modeled at 5.0 CU midpoint) plus ~0.45 GB/1k residential proxy traffic for hard sites and ~$2/1k OpenRouter LLM extraction pass-through."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": "Apache-2.0 (Crawlee SDK; Apify cloud platform is proprietary)"
+  },
+  "whenToChoose": [
+    "Targeted structured scraping (Google Maps, Instagram, LinkedIn, Amazon) via thousands of maintained Apify Store Actors.",
+    "You want full control over custom Playwright/Crawlee code, memory tuning, scheduling, and datasets in one cloud runtime.",
+    "High-volume raw HTTP crawling where compute cost drops below $0.20 per 1,000 pages."
+  ],
+  "whenNotToChoose": [
+    "You want fixed, predictable per-page billing without benchmarking RAM, run duration, or residential proxy GB consumption.",
+    "Heavy anti-bot browser workloads where residential proxy bandwidth ($7-$8/GB) can dominate your monthly bill.",
+    "Simple single-URL Markdown extraction where Firecrawl or Crawl4AI requires zero Actor configuration."
+  ],
+  "affiliate": {
+    "slug": "apify",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://apify.com/pricing"
+  }
+}

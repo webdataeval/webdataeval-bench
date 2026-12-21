@@ -1,0 +1,148 @@
+{
+  "id": "crawl4ai",
+  "name": "Crawl4AI",
+  "shortName": "Crawl4AI",
+  "tagline": "Apache-2.0 open-source AI crawler (self-host free) plus official Crawl4AI Cloud API with fractional credit pricing.",
+  "category": "open-source-and-cloud",
+  "pricingModel": "dual-open-source-and-cloud",
+  "currency": "USD",
+  "verifiedAt": "2026-12-19",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://crawl4ai.com/pricing/",
+  "secondarySourceUrls": [
+    "https://api.crawl4ai.com/v1/prices",
+    "https://crawl4ai.com/docs/credits",
+    "https://crawl4ai.com/llms.txt",
+    "https://github.com/unclecode/crawl4ai"
+  ],
+  "openSourceMetadata": {
+    "repoUrl": "https://github.com/unclecode/crawl4ai",
+    "license": "Apache-2.0",
+    "githubStars": 89183,
+    "githubStarsVerifiedAt": "2026-12-19",
+    "softwareLicenseCostUsd": 0,
+    "selfHostEstimateModel": {
+      "isEstimate": true,
+      "baseVpsMonthlyUsd": 12,
+      "vpsPer100kJsPagesUsd": 24,
+      "thirdPartyResidentialProxyPerGbUsd": 3.5,
+      "antiBotGbPer1kPages": 0.45,
+      "externalLlmJsonPer1kPagesUsd": 1.2,
+      "notes": "Self-hosting the Apache-2.0 library costs $0 in software fees, but requires a VPS ($12/mo baseline + ~$24/100k JS browser pages), third-party residential proxies (~$3.50/GB for hard sites), your own LLM API key for JSON extraction, and engineering time (not priced into the cash figure)."
+    }
+  },
+  "freeTier": {
+    "available": true,
+    "credits": 1000,
+    "unit": "credits (1 credit = $0.001)",
+    "resetsMonthly": true,
+    "creditCardRequired": false,
+    "notes": "Crawl4AI Cloud Free plan: 1,000 credits/month (up to 10,000 plain pages or 1,250 browser pages), 10 req/min, 2 concurrent. Self-hosted Python/Docker library is Apache-2.0 free."
+  },
+  "billingPolicy": {
+    "rollover": "Plan credits refresh monthly; extra purchased credits never expire.",
+    "failedRequests": "0 credits charged for failed calls or 504 timeouts.",
+    "overage": "Paid plans allow buying extra credits ($1.00/1K on Starter, $0.79/1K on Builder, $0.67/1K on Scale); extra credits never expire. Note from live /v1/prices: soft-launch pricing subject to change while purchased credit keeps its value.",
+    "annualDiscountNotes": "Annual billing equals 10 months' price (Starter $100/yr, Builder $990/yr, Scale $4,990/yr — ~16.7% savings)."
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": "Cloud Free",
+      "monthlyPriceUsd": 0,
+      "annualMonthlyPriceUsd": 0,
+      "includedCredits": 1000,
+      "monthlyAllowanceCap": 2500,
+      "extraPer1kCreditsUsd": null,
+      "minTopUpUsd": null,
+      "concurrentRequests": 2,
+      "rateLimitPerMin": 10,
+      "selfServe": true
+    },
+    {
+      "id": "starter",
+      "name": "Cloud Starter",
+      "monthlyPriceUsd": 10,
+      "annualMonthlyPriceUsd": 8.33,
+      "includedCredits": 10000,
+      "monthlyAllowanceCap": 50000,
+      "extraPer1kCreditsUsd": 1.00,
+      "minTopUpUsd": 10,
+      "concurrentRequests": 10,
+      "rateLimitPerMin": 120,
+      "selfServe": true
+    },
+    {
+      "id": "builder",
+      "name": "Cloud Builder",
+      "monthlyPriceUsd": 99,
+      "annualMonthlyPriceUsd": 82.50,
+      "includedCredits": 125000,
+      "monthlyAllowanceCap": 500000,
+      "extraPer1kCreditsUsd": 0.79,
+      "minTopUpUsd": 10,
+      "concurrentRequests": 27,
+      "rateLimitPerMin": 600,
+      "selfServe": true
+    },
+    {
+      "id": "scale",
+      "name": "Cloud Scale",
+      "monthlyPriceUsd": 499,
+      "annualMonthlyPriceUsd": 415.83,
+      "includedCredits": 750000,
+      "monthlyAllowanceCap": 2000000,
+      "extraPer1kCreditsUsd": 0.67,
+      "minTopUpUsd": 10,
+      "concurrentRequests": 50,
+      "rateLimitPerMin": 1500,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Cloud Enterprise",
+      "monthlyPriceUsd": null,
+      "annualMonthlyPriceUsd": null,
+      "includedCredits": null,
+      "monthlyAllowanceCap": null,
+      "extraPer1kCreditsUsd": null,
+      "minTopUpUsd": null,
+      "concurrentRequests": null,
+      "rateLimitPerMin": null,
+      "selfServe": false
+    }
+  ],
+  "creditRules": {
+    "usdPerCredit": 0.001,
+    "instantArchiveCredits": 0.05,
+    "plainScrapeCredits": 0.10,
+    "jsBrowserScrapeCredits": 0.80,
+    "hardAntiBotScrapeCredits": 3.00,
+    "extractJsonFlatCredits": 3.00,
+    "residentialProxyMultiplier": 4.0,
+    "notes": "Verified directly from live GET https://api.crawl4ai.com/v1/prices: plain/light/standard scrape = 0.10 credits ($0.10/1K), real browser JS = 0.80 credits ($0.80/1K), hard anti-bot = 3.00 credits ($3.00/1K), structured extract (includes 5,000 LLM tokens) = 3.00 credits flat."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": "Apache-2.0"
+  },
+  "whenToChoose": [
+    "Lowest hosted cost for plain HTML and standard JS-to-Markdown pipelines (0.10 credits plain, 0.80 credits real browser).",
+    "You want Apache-2.0 open-source freedom to self-host on your own VPS with zero vendor lock-in or AGPL restrictions.",
+    "Non-expiring top-up credits and live machine-readable /v1/prices endpoint for transparent agent budgeting."
+  ],
+  "whenNotToChoose": [
+    "Hard anti-bot sites at high volume: Crawl4AI Cloud jumps to 3.00 credits/page (~$2.00-$3.00/1K), where Bright Data ($1.00-$1.50/1K) or Firecrawl Standard ($0.99/1K) can be cheaper.",
+    "Enterprise procurement needing SOC 2 Type II today (Crawl4AI Cloud currently holds SOC 2 Type I; Type II is in progress).",
+    "Teams without DevOps capacity who underestimate proxy & browser maintenance when self-hosting."
+  ],
+  "affiliate": {
+    "slug": "crawl4ai",
+    "hasAffiliateProgram": false,
+    "officialUrl": "https://crawl4ai.com/pricing/"
+  }
+}
