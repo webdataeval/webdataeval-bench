@@ -1,9 +1,9 @@
 {
   "name": "webdataeval-bench",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "type": "module",
-  "description": "Reproducible, zero-third-party-target owned-fixture benchmark suite for measuring HTML vs Headless Chrome vs Clean Markdown token compression and AI scraping API monthly billing math.",
+  "description": "Reproducible owned-fixture benchmark suite (HTML vs Headless Chrome vs Markdown) and single-source 11-vendor AI web scraping API cost engine — by WebDataEval.com",
   "homepage": "https://webdataeval.com/methodology/",
   "engines": {
     "node": ">=22.0.0"

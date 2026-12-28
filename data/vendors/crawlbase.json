@@ -1,0 +1,132 @@
+{
+  "id": "crawlbase",
+  "name": "Crawlbase",
+  "shortName": "Crawlbase",
+  "tagline": "Unified-balance Crawling API with tax-bracket PAYG rates, flat 2x JS rendering, native GFM Markdown, and hosted MCP.",
+  "category": "scraping-api",
+  "pricingModel": "graduated-payg-and-subscription",
+  "currency": "USD",
+  "verifiedAt": "2026-12-26",
+  "rateCardPublishedAt": "2026-10-16",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://crawlbase.com/pricing",
+  "secondarySourceUrls": [
+    "https://crawlbase.com/blog/crawlbase-pricing-credits-and-rate-card.md",
+    "https://crawlbase.com/docs/crawling-api.md",
+    "https://crawlbase.com/docs/ai-mcp.md",
+    "https://crawlbase.com/affiliates"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 1000,
+    "maxOnboardingCredits": 5000,
+    "referralTrialRequests": 2000,
+    "unit": "credits",
+    "resetsMonthly": false,
+    "creditCardRequired": false,
+    "notes": "Starts with 1,000 free credits (no card), expanding up to 5,000 after onboarding steps (one-time trial, not monthly recurring). Official affiliates page states referred Crawling API users receive 2,000 free trial requests (credit equivalence on non-standard domains unverified)."
+  },
+  "billingPolicy": {
+    "rollover": "Subscription credit blocks reset monthly and do not roll over. PAYG bills monthly in arrears for actual successful requests.",
+    "failedRequests": "Only successful responses (including genuine target 404/410) are billed. Blocks (403/429), timeouts, and Crawlbase-side failures cost $0.",
+    "overage": "With PAYG overage enabled, usage past a subscription block continues up the graduated rate ladder from the bracket already reached. Optional hard spend caps pause requests before exceeding budget.",
+    "annualDiscountNotes": "Annual subscription billing gives 1 month free (~8% off): Starter $1,089/yr, Scale 500K $2,189/yr, Scale 1M $3,839/yr, Growth $6,589/yr."
+  },
+  "paygBrackets": [
+    { "size": 1000, "per1kUsd": 3.00 },
+    { "size": 10000, "per1kUsd": 2.00 },
+    { "size": 100000, "per1kUsd": 0.60 },
+    { "size": 1000000, "per1kUsd": 0.50 },
+    { "size": 10000000, "per1kUsd": 0.10 },
+    { "size": 100000000, "per1kUsd": 0.05 },
+    { "size": 1000000000, "per1kUsd": 0.04 },
+    { "size": null, "per1kUsd": 0.02 }
+  ],
+  "plans": [
+    {
+      "id": "payg",
+      "name": "Pay as you go",
+      "monthlyPriceUsd": 0,
+      "annualMonthlyPriceUsd": 0,
+      "includedCredits": 0,
+      "selfServe": true
+    },
+    {
+      "id": "starter",
+      "name": "Starter",
+      "monthlyPriceUsd": 99,
+      "annualMonthlyPriceUsd": 90.75,
+      "annualTotalUsd": 1089,
+      "includedCredits": 200000,
+      "selfServe": true
+    },
+    {
+      "id": "scale-500k",
+      "name": "Scale 500K",
+      "monthlyPriceUsd": 199,
+      "annualMonthlyPriceUsd": 182.42,
+      "annualTotalUsd": 2189,
+      "includedCredits": 500000,
+      "selfServe": true
+    },
+    {
+      "id": "scale-1m",
+      "name": "Scale 1M",
+      "monthlyPriceUsd": 349,
+      "annualMonthlyPriceUsd": 319.92,
+      "annualTotalUsd": 3839,
+      "includedCredits": 1000000,
+      "selfServe": true
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "monthlyPriceUsd": 599,
+      "annualMonthlyPriceUsd": 549.08,
+      "annualTotalUsd": 6589,
+      "includedCredits": 2000000,
+      "selfServe": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "monthlyPriceUsd": null,
+      "annualMonthlyPriceUsd": null,
+      "includedCredits": null,
+      "selfServe": false
+    }
+  ],
+  "creditRules": {
+    "standardCredits": 1,
+    "moderateDomainMultiplier": 1.5,
+    "complexDomainMultiplier": 2,
+    "maxDomainMultiplier": 20,
+    "jsMultiplier": 2,
+    "screenshotStandardCredits": 2,
+    "cloudStorageAddonCredits": 0.5,
+    "notes": "Graduated income-tax-style PAYG ladder: 100K standard = $76.40 ($0.76/1K), 1M = $527.50 ($0.53/1K). Domain difficulty (1x standard, 1.5x moderate, 2x complex, up to 20x extreme) is assigned automatically by Crawlbase. JavaScript rendering doubles any tier (2x). Built-in 100+ site scrapers cost the same as HTML; no separate generic LLM JSON schema add-on is published. format=md returns GFM Markdown with readability option. Long scroll requests bill extra after 8 seconds (per-second rate not published in rate card)."
+  },
+  "capabilities": {
+    "markdownOutput": true,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "Unpredictable or ramping crawl volume: $0/mo PAYG starts at $76.40/100K standard requests and drops steeply down the graduated bracket ladder.",
+    "JavaScript-heavy RAG pipelines that want clean GFM Markdown (format=md) plus hosted streamable HTTP MCP (mcp.crawlbase.com) with a flat 2x JS multiplier.",
+    "Built-in anti-bot bypass, rotating residential proxies, and optional hard spend caps drawn from one unified balance."
+  ],
+  "whenNotToChoose": [
+    "Arbitrary custom LLM JSON schema extraction on any domain (Crawlbase includes 100+ fixed site scrapers at base price, but does not publish a generic LLM extract add-on).",
+    "Heavily defended extreme-tier domains without checking the Playground tier first—auto-assigned multipliers can reach 9x–20x before the 2x JS multiplier.",
+    "Small predictable static-only batches under 100K/mo where ScrapeOps ($19/100K) or Crawl4AI Cloud ($10/100K) cost less upfront."
+  ],
+  "affiliate": {
+    "slug": "crawlbase",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://crawlbase.com/pricing"
+  }
+}

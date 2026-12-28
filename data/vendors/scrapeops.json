@@ -1,0 +1,92 @@
+{
+  "id": "scrapeops",
+  "name": "ScrapeOps",
+  "shortName": "ScrapeOps",
+  "tagline": "Proxy API aggregator routing across 20+ scraping providers behind one endpoint, plus hosted OAuth MCP and scraper monitoring.",
+  "category": "scraping-api-aggregator",
+  "pricingModel": "credit-subscription-and-prepaid",
+  "currency": "USD",
+  "verifiedAt": "2026-12-26",
+  "effectiveDate": null,
+  "pricingSourceUrl": "https://scrapeops.io/pricing/",
+  "secondarySourceUrls": [
+    "https://scrapeops.io/docs/web-scraping-api/account/request-costs/",
+    "https://scrapeops.io/docs/mcp/overview/",
+    "https://scrapeops.io/llms.txt",
+    "https://scrapeops.io/affiliate-program/"
+  ],
+  "freeTier": {
+    "available": true,
+    "credits": 1000,
+    "unit": "credits",
+    "resetsMonthly": false,
+    "creditCardRequired": false,
+    "notes": "Free plan includes 1,000 API credits (no credit card required) plus 100 MB free on the separate Residential Proxy Aggregator and free forever Community Monitoring."
+  },
+  "billingPolicy": {
+    "rollover": "Monthly subscription credits do not roll over. Prepaid credit packs remain valid for 12 months and are consumed before subscription allowance.",
+    "failedRequests": "Charged on HTTP 200 or 404 responses only. Blocks, CAPTCHAs, and ScrapeOps-side failures are free.",
+    "overage": "Account pauses by default at 0 credits to prevent surprise charges; optional auto-renew or auto-upgrade available in dashboard.",
+    "annualDiscountNotes": "No annual billing discount published on official pricing page (monthly rates shown; tracking code START10-10avcna2 discount rate unverified until checkout)."
+  },
+  "prepaidPacks": [
+    { "id": "prepaid-10k", "name": "Prepaid 10K", "credits": 10000, "priceUsd": 5 },
+    { "id": "prepaid-50k", "name": "Prepaid 50K", "credits": 50000, "priceUsd": 20 },
+    { "id": "prepaid-100k", "name": "Prepaid 100K", "credits": 100000, "priceUsd": 40 }
+  ],
+  "plans": [
+    { "id": "free", "name": "Free", "monthlyPriceUsd": 0, "annualMonthlyPriceUsd": 0, "includedCredits": 1000, "concurrentThreads": null, "selfServe": true },
+    { "id": "p9", "name": "$9 Plan", "monthlyPriceUsd": 9, "annualMonthlyPriceUsd": 9, "includedCredits": 25000, "concurrentThreads": 1, "selfServe": true },
+    { "id": "p15", "name": "$15 Plan", "monthlyPriceUsd": 15, "annualMonthlyPriceUsd": 15, "includedCredits": 50000, "concurrentThreads": 1, "selfServe": true },
+    { "id": "p19", "name": "$19 Plan", "monthlyPriceUsd": 19, "annualMonthlyPriceUsd": 19, "includedCredits": 100000, "concurrentThreads": 1, "selfServe": true },
+    { "id": "p29", "name": "$29 Plan", "monthlyPriceUsd": 29, "annualMonthlyPriceUsd": 29, "includedCredits": 250000, "concurrentThreads": 5, "selfServe": true },
+    { "id": "p54", "name": "$54 Plan", "monthlyPriceUsd": 54, "annualMonthlyPriceUsd": 54, "includedCredits": 500000, "concurrentThreads": 25, "selfServe": true },
+    { "id": "p99", "name": "$99 Plan", "monthlyPriceUsd": 99, "annualMonthlyPriceUsd": 99, "includedCredits": 1250000, "concurrentThreads": 50, "selfServe": true },
+    { "id": "p199", "name": "$199 Plan", "monthlyPriceUsd": 199, "annualMonthlyPriceUsd": 199, "includedCredits": 2500000, "concurrentThreads": 75, "selfServe": true },
+    { "id": "p249", "name": "$249 Plan", "monthlyPriceUsd": 249, "annualMonthlyPriceUsd": 249, "includedCredits": 3500000, "concurrentThreads": 100, "selfServe": true },
+    { "id": "p355", "name": "$355 Plan", "monthlyPriceUsd": 355, "annualMonthlyPriceUsd": 355, "includedCredits": 5000000, "concurrentThreads": 100, "selfServe": true },
+    { "id": "p420", "name": "$420 Plan", "monthlyPriceUsd": 420, "annualMonthlyPriceUsd": 420, "includedCredits": 6000000, "concurrentThreads": 150, "selfServe": true },
+    { "id": "p560", "name": "$560 Plan", "monthlyPriceUsd": 560, "annualMonthlyPriceUsd": 560, "includedCredits": 8000000, "concurrentThreads": 150, "selfServe": true },
+    { "id": "p699", "name": "$699 Plan", "monthlyPriceUsd": 699, "annualMonthlyPriceUsd": 699, "includedCredits": 10000000, "concurrentThreads": 200, "selfServe": true },
+    { "id": "enterprise", "name": "Custom", "monthlyPriceUsd": null, "annualMonthlyPriceUsd": null, "includedCredits": null, "concurrentThreads": null, "selfServe": false }
+  ],
+  "creditRules": {
+    "standardCredits": 1,
+    "jsCheapCredits": 5,
+    "jsRenderingCredits": 10,
+    "residentialNoJsCredits": 10,
+    "residentialJsCredits": 25,
+    "mobileNoJsCredits": 25,
+    "mobileJsCredits": 50,
+    "stealthBypassCredits": 40,
+    "genericLevel4BypassCredits": 80,
+    "llmExtractAddonCredits": 25,
+    "largePlanResidentialFloorPer1kUsd": 1.30,
+    "largePlanStealthFloorPer1kUsd": 3.00,
+    "largePlanExtremeFloorPer1kUsd": 6.50,
+    "notes": "Verified from docs/web-scraping-api/account/request-costs/: standard=1, render_js_cheap=5, render_js=10, residential=10, residential+render_js=25, mobile=25, mobile+render_js=50, generic_level_2/cloudflare_level_2/incapsula/perimeterx=25 ($1.30/1K floor on large plans), generic_level_3/cloudflare_level_3/datadome=40 ($3.00/1K floor on large plans), generic_level_4=80 ($6.50/1K floor), llm_extract=+25 on top of base cost. Native Markdown output parameter not found in llms-full.txt as of 2026-12-26."
+  },
+  "capabilities": {
+    "markdownOutput": null,
+    "jsRendering": true,
+    "antiBotBypass": true,
+    "structuredJsonExtraction": true,
+    "mcpServer": true,
+    "openSourceLicense": null
+  },
+  "whenToChoose": [
+    "Ultra-low entry cost on static HTML (100K/mo at $19, 1.25M/mo at $99) plus 12-month prepaid blocks ($5/10K–$40/100K) with no recurring lock-in.",
+    "Want automatic failover & price-routing across 20+ upstream proxy APIs behind one endpoint instead of managing multi-vendor fallback code.",
+    "Using Claude/Cursor via hosted OAuth Remote MCP (mcp.scrapeops.io/mcp) or pairing with free Scrapy/scraper monitoring."
+  ],
+  "whenNotToChoose": [
+    "Built-in LLM JSON extraction at scale: llm_extract adds +25 credits/page (vs +4 on Firecrawl), multiplying bills dramatically.",
+    "High-volume static concurrency on cheap tiers: $9–$19 plans allow only 1 concurrent thread (upgrade to $29+ for 5 threads, $54+ for 25 threads).",
+    "Native Markdown RAG pipelines: official docs did not list a built-in Markdown output parameter as of 2026-12-26 (you must convert HTML yourself)."
+  ],
+  "affiliate": {
+    "slug": "scrapeops",
+    "hasAffiliateProgram": true,
+    "officialUrl": "https://scrapeops.io/pricing/"
+  }
+}

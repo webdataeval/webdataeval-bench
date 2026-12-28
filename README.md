@@ -1,11 +1,13 @@
 # webdataeval-bench
 
-**Reproducible, zero-third-party-target scraping & LLM extraction benchmark suite + deterministic 9-vendor billing engine**, maintained by **[WebDataEval](https://webdataeval.com/)**.
+**Reproducible, zero-third-party-target scraping & LLM extraction benchmark suite + deterministic 11-vendor billing engine**, maintained by **[WebDataEval](https://webdataeval.com/)**.
 
 ### Canonical WebDataEval Resources & Head-to-Head Comparisons
 - **Home & Live Matrix**: [https://webdataeval.com/](https://webdataeval.com/)
-- **Interactive 9-Vendor Cost Calculator**: [https://webdataeval.com/calculators/web-scraping-api-cost/](https://webdataeval.com/calculators/web-scraping-api-cost/)
+- **Interactive 11-Vendor Cost Calculator**: [https://webdataeval.com/calculators/web-scraping-api-cost/](https://webdataeval.com/calculators/web-scraping-api-cost/)
 - **AI / LLM Machine-Readable Index (`llms.txt`)**: [https://webdataeval.com/llms.txt](https://webdataeval.com/llms.txt)
+- **Crawlbase Pricing Explained (Graduated PAYG, 2x JS & 2x Referral Trial)**: [https://webdataeval.com/guides/crawlbase-pricing-explained/](https://webdataeval.com/guides/crawlbase-pricing-explained/)
+- **ScrapeOps Pricing Explained (20+ Proxy Aggregator & Large-Plan $/1K Floors)**: [https://webdataeval.com/guides/scrapeops-pricing-explained/](https://webdataeval.com/guides/scrapeops-pricing-explained/)
 - **Firecrawl vs Apify (100K/mo Bills & Multipliers)**: [https://webdataeval.com/compare/firecrawl-vs-apify/](https://webdataeval.com/compare/firecrawl-vs-apify/)
 - **Firecrawl vs Crawl4AI (Cloud, OSS TCO & AGPL vs Apache-2.0)**: [https://webdataeval.com/compare/firecrawl-vs-crawl4ai/](https://webdataeval.com/compare/firecrawl-vs-crawl4ai/)
 - **Bright Data vs Firecrawl (Cost Crossover & Concurrency)**: [https://webdataeval.com/compare/bright-data-vs-firecrawl/](https://webdataeval.com/compare/bright-data-vs-firecrawl/)
@@ -18,24 +20,26 @@
 
 ---
 
-## Audited 9-Vendor 100K Pages/Month Summary (Single-Source Engine Output)
+## Audited 11-Vendor 100K Pages/Month Summary (Single-Source Engine Output)
 
-Computed directly by `lib/pricing-engine.mjs` + `data/vendors/*.json` (latest vendor audit: **2026-12-23**). Apify page costs are Website Content Crawler compute estimates; Crawl4AI self-hosted costs are VPS + 3rd-party proxy infra estimates excluding engineering hours. Full interactive modeling: [https://webdataeval.com/calculators/web-scraping-api-cost/](https://webdataeval.com/calculators/web-scraping-api-cost/).
+Computed directly by `lib/pricing-engine.mjs` + `data/vendors/*.json` (latest vendor audit: **2026-12-26**). Apify page costs are Website Content Crawler compute estimates; Crawl4AI self-hosted costs are VPS + 3rd-party proxy infra estimates excluding engineering hours; Crawlbase hard/stealth scenarios reflect modeled domain-tier assumptions documented in our methodology. Full interactive modeling: [https://webdataeval.com/calculators/web-scraping-api-cost/](https://webdataeval.com/calculators/web-scraping-api-cost/).
 
 | Vendor | Multiplier / Rate Summary | 100K Static (0% JS) | 100K Mixed RAG (50% JS / 20% Res.) | 100K Hard (100% JS / 100% Res.) | 100K Stealth (100% Stealth) | Official Failure Billing | Verified |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| **Crawl4AI Cloud** | `0.1x / 0.8x / 3.0x` (caps: 50K/500K/2M) | $10 | $99 | $237.25 | $237.25 | 0 cr on failed / 504 | 2026-12-19 |
 | **Crawl4AI (Self-Host)** | Apache-2.0 ($0 license + VPS/proxy est.) | ~$12 est. | ~$55.50 est. | ~$193.50 est. | ~$193.50 est. | Own infra | 2026-12-19 |
 | **Decodo** | `$0.50->$0.15/1K` std; `$1.50->$0.85/1K` prem+JS | $49 | $65 | $110 | $110 | Success-only (`/scrape`, `/crawl`) | 2026-12-21 |
-| **Firecrawl** | `1x` flat (JS & proxy +0); `+4x` JSON (`5x`) | $99 | $99 | $99 | $99 | 401/403/429 = 0 cr; 404/500 = 1 cr | 2026-12-23 |
+| **Crawl4AI Cloud** | `0.1x / 0.8x / 3.0x` (caps: 50K/500K/2M) | $10 | $99 | $237.25 | $237.25 | 0 cr on failed / 504 | 2026-12-19 |
+| **ScrapeOps** | 20+ aggregator (`$9-$699` + prepaid); `1x/5x/10x/25x/40x/80x` + large-plan $/1K floors; `+25x` LLM | $19 | $99 | $199 | $355 | HTTP 200/404 billed; blocks/CAPTCHAs = 0 cr; pauses at 0 cr | 2026-12-26 |
 | **ScrapingBee** | `1x / 5x / 25x / 75x`; `+5x` AI | $19 | $99 | $249 | $599 | 0 cr on total failure | 2026-12-19 |
+| **Crawlbase** | Graduated PAYG (`$3->$0.02/1K`) or `$99-$599` subs; `2x` flat JS; `format=md` +0 | $76.40 | $99 | $199 | $199 | Success + genuine 404/410 billed; 403/429 & timeouts = $0 | 2026-12-26 |
+| **Firecrawl** | `1x` flat (JS & proxy +0); `+4x` JSON (`5x`) | $99 | $99 | $99 | $99 | 401/403/429 = 0 cr; 404/500 = 1 cr | 2026-12-23 |
 | **Oxylabs** | `$0.80-$1.00/1K` non-JS; `$1.30-$1.50/1K` JS | $100 | $115 | $140 | $140 | Server 5xx free | 2026-12-19 |
 | **ZenRows** | `1x / 5x / 10x / 25x` cap (no 75x cliff) | $39 | $129 | $399 | $399 | Failed/retried = 0 cr; 404/410 billed | 2026-12-21 |
 | **Bright Data** | `1x` flat (`$1.50` PAYG -> `$1.00/1K` Scale) | $142.50 | $142.50 | $142.50 | $142.50 | Success-only (0 for blocks/CAPTCHAs) | 2026-12-19 |
 | **ScraperAPI** | `1x / 10x / 25x / 75x` | $49 | $149 | $299 | $975 | 200/404 & <70s cancel billed | 2026-12-21 |
 | **Apify** | CU (`$0.20->$0.13/CU`) + res. proxy (`$8->$7/GB`) | ~$19 est. | ~$199 est. | ~$417.50 est. | ~$417.50 est. | Bills actual CU/proxy incl. retries | 2026-12-19 |
 
-> **Key head-to-head correction (vs stale Oct/Nov 2026 blogs)**: As of **2026-12-23**, Firecrawl Hobby includes **15,000 credits for $19/mo** ($16/mo annual), Standard is **100,000 credits for $99/mo** ($83/mo annual), and HTTP **401/403/429 blocks cost 0 credits** (only 404/500 returning a document cost 1 credit). Full side-by-side breakdown: [Firecrawl vs Apify](https://webdataeval.com/compare/firecrawl-vs-apify/) · [Firecrawl vs Crawl4AI](https://webdataeval.com/compare/firecrawl-vs-crawl4ai/).
+> **Key updates (Dec 2026)**: Added **Crawlbase** (graduated PAYG `$76.40/100K` static, flat `2x` JS, native GFM Markdown, hosted MCP) and **ScrapeOps** (20+ proxy aggregator from `$19/100K` static with `$1.30/$3.00/$6.50` per-1K large-plan anti-bot floors) alongside Firecrawl's verified 2026-12-23 Hobby (`$19/mo` for 15K cr) & Standard (`$99/mo` for 100K cr, 401/403/429 = 0 cr) billing. Deep dives: [Crawlbase Pricing](https://webdataeval.com/guides/crawlbase-pricing-explained/) · [ScrapeOps Pricing](https://webdataeval.com/guides/scrapeops-pricing-explained/) · [Firecrawl vs Apify](https://webdataeval.com/compare/firecrawl-vs-apify/).
 
 ---
 
@@ -45,7 +49,7 @@ Most web scraping comparisons either quote stale blog prices or run non-reproduc
 
 1. **Zero third-party websites scraped**: Every HTTP/browser/Markdown benchmark runs exclusively against owned synthetic fixtures served locally on `127.0.0.1` (`fixtures/static-docs.html`, `fixtures/spa-table.html`, `fixtures/structured-catalog.html`).
 2. **Deterministic ground-truth recall**: `ground-truth.json` verifies headings, numeric figures, hydrated JavaScript tokens, missing-field markers, and zero nav/footer boilerplate leakage.
-3. **Single-source audited pricing engine**: `data/vendors/*.json` + `lib/pricing-engine.mjs` model exact monthly bills across **9 audited providers** (plus Apache-2.0 Crawl4AI self-hosted baseline) with zero npm runtime dependencies.
+3. **Single-source audited pricing engine**: `data/vendors/*.json` + `lib/pricing-engine.mjs` model exact monthly bills across **11 audited providers** (Firecrawl, ScraperAPI, ZenRows, Decodo, Apify, Bright Data, ScrapingBee, Oxylabs, Crawl4AI Cloud, Crawlbase, and ScrapeOps — plus Apache-2.0 Crawl4AI self-hosted baseline) with zero npm runtime dependencies.
 
 ---
 
@@ -67,7 +71,7 @@ Most web scraping comparisons either quote stale blog prices or run non-reproduc
 ## Quick Start (Zero `npm install` Needed — Node.js >= 22)
 
 ```bash
-# 1. Verify fixtures, ground truth, and deterministic 9-vendor pricing engine
+# 1. Verify fixtures, ground truth, and deterministic 11-vendor pricing engine
 npm test
 
 # 2. Recompute Benchmark #2 (LLM JSON vs Clean Markdown TCO)
@@ -83,7 +87,7 @@ npm run bench:html-md
 
 - `fixtures/` — Owned synthetic HTML, JS-hydrated SPA, and structured catalog fixtures
 - `ground-truth.json` — Deterministic recall & anti-boilerplate assertions
-- `data/vendors/*.json` — Audited single-source vendor pricing schemas (9 vendors)
+- `data/vendors/*.json` — Audited single-source vendor pricing schemas (11 vendors)
 - `lib/pricing-engine.mjs` — Pure ESM monthly billing & credit-multiplier calculator
 - `run-benchmark.mjs` & `run-json-benchmark.mjs` — Reproducible CLI benchmark runners
 - `results/` — Committed latest JSON outputs

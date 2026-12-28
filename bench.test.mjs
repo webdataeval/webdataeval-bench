@@ -19,7 +19,7 @@ test('owned synthetic fixtures and ground truth are intact', () => {
 
 test('all bundled single-source vendor JSONs compute deterministically across 100K mixed RAG', () => {
   const files = readdirSync(resolve(__dirname, 'data/vendors')).filter((f) => f.endsWith('.json')).sort();
-  assert.ok(files.length >= 9, `Expected >= 9 audited vendor JSONs, got ${files.length}`);
+  assert.ok(files.length >= 11, `Expected >= 11 audited vendor JSONs, got ${files.length}`);
   const vendors = files.map((f) => JSON.parse(readFileSync(resolve(__dirname, 'data/vendors', f), 'utf8')));
   const { rows } = calculateAllVendors(vendors, {
     pagesPerMonth: 100_000,
